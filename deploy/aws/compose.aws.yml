@@ -1,0 +1,32 @@
+# EC2 에서 compose.prod.yml 위에 한 겹 더 얹는다. 로그를 CloudWatch 로 보내고 S3 에서 받은 전체 데이터를 쓴다.
+#   docker compose -f compose.yml -f compose.prod.yml -f deploy/aws/compose.aws.yml up --build -d
+# 로그 그룹 /dietcheck/api, /dietcheck/web, /dietcheck/caddy 는 미리 만든다.
+services:
+  api:
+    environment:
+      CATALOG_DIR: /app/data/full
+    volumes:
+      - ./data/full:/app/data/full:ro
+    logging: !override
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION:-ap-northeast-2}
+        awslogs-group: /dietcheck/api
+
+  web:
+    environment:
+      CATALOG_DIR: /app/data/full
+    volumes:
+      - ./data/full:/app/data/full:ro
+    logging: !override
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION:-ap-northeast-2}
+        awslogs-group: /dietcheck/web
+
+  caddy:
+    logging: !override
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION:-ap-northeast-2}
+        awslogs-group: /dietcheck/caddy

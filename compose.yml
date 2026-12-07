@@ -1,0 +1,73 @@
+# 로컬 실행: docker compose up --build 뒤 http://localhost:3000
+# 값은 .env 로 바꾼다. 아무것도 주지 않으면 API 키 없이 샘플 모드로 돈다.
+name: dietcheck
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: dietcheck
+      POSTGRES_USER: dietcheck
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dietcheck -d dietcheck"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    # 아래에 없는 값(LLM_TIMEOUT_SECONDS, WEB_WORKERS 등)도 .env 에 적으면 들어간다.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-only-change-before-deploying}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,api}
+      DJANGO_TRUSTED_ORIGINS: ${DJANGO_TRUSTED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      HTTPS_ONLY: ${HTTPS_ONLY:-0}
+      DEMO_MODE: ${DEMO_MODE:-1}
+      LLM_PROVIDER: ${LLM_PROVIDER:-sample}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      REVIEW_RATE: ${REVIEW_RATE:-20/min}
+      PHOTO_RATE: ${PHOTO_RATE:-20/min}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        API_URL: http://api:8000
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  db:

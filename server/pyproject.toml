@@ -1,0 +1,39 @@
+[project]
+name = "dietcheck-server"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2,<5.3",
+    "djangorestframework>=3.18.3",
+    "gunicorn>=27.0.1",
+    "httpx>=0.29.0",
+    "langchain-core>=1.9.0",
+    "langchain-google-genai>=4.5.4",
+    "langgraph>=1.2.25",
+    "onnxruntime>=1.32.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "rank-bm25>=0.2.2",
+    "rapidocr>=3.10.0",
+    "whitenoise>=6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]

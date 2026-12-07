@@ -1,0 +1,26 @@
+[project]
+name = "dietcheck-ml"
+version = "1.0.0"
+description = "광고 문구의 표현 유형 분류 실험"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2",
+    "scikit-learn>=1.6",
+    "torch>=2.7",
+    "transformers>=5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+# GPU 없이 돈다. 리눅스에서도 CPU 판을 받아 용량을 줄인다.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 120

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>로그인 | DIET:CHECK</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f1e8; color: #131a17;
+        font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+      form { width: min(22rem, calc(100vw - 2.5rem)); background: #fff; border-radius: 20px; padding: 2rem; }
+      h1 { margin: 0 0 1.25rem; font-size: 1.25rem; }
+      label { display: block; margin-top: 1rem; font-size: .875rem; font-weight: 600; }
+      input { width: 100%; box-sizing: border-box; margin-top: .375rem; padding: .75rem; font: inherit;
+        border: 1px solid #8a8f8c; border-radius: 10px; }
+      button { width: 100%; margin-top: 1.5rem; padding: .8rem; font: inherit; font-weight: 700; color: #fff;
+        background: #0f5c47; border: 0; border-radius: 10px; cursor: pointer; }
+      :focus-visible { outline: 3px solid #8fd9b8; outline-offset: 2px; }
+      .error { color: #a33f12; font-size: .875rem; }
+    </style>
+  </head>
+  <body>
+    <form method="post">
+      {% csrf_token %}
+      <h1>DIET:CHECK 로그인</h1>
+      {% if form.errors %}<p class="error" role="alert">아이디나 비밀번호가 맞지 않습니다.</p>{% endif %}
+      <label>아이디 <input name="username" autocomplete="username" required autofocus /></label>
+      <label>비밀번호 <input name="password" type="password" autocomplete="current-password" required /></label>
+      <input type="hidden" name="next" value="{{ next }}" />
+      <button>로그인</button>
+    </form>
+  </body>
+</html>

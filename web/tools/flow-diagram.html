@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <title>처리 흐름</title>
+  <style>
+    @font-face {
+      font-family: Wanted;
+      src: url('../src/fonts/WantedSansVariable.woff2') format('woff2');
+      font-weight: 400 1000;
+    }
+    :root {
+      --paper: #f5f1e8;
+      --ink: #131a17;
+      --ink-2: #55605a;
+      --stage: #0c1411;
+      --on-stage: #f3efe4;
+      --on-stage-2: #a3b3aa;
+      --thread: #e8590c;
+      --mint: #8fd9b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html {
+      background: transparent;
+    }
+    body {
+      position: relative;
+      width: 1000px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 18px/1.5 Wanted;
+      letter-spacing: -0.012em;
+      word-break: keep-all;
+    }
+    svg.thread {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    h3 {
+      font-size: 22px;
+      font-weight: 740;
+      line-height: 1.35;
+      letter-spacing: -0.028em;
+    }
+    .meta {
+      color: var(--ink-2);
+      font-size: 16px;
+    }
+
+    /* 사진에서 제품까지 */
+    .shot {
+      display: grid;
+      grid-template-columns: 500px 1fr;
+      background: var(--stage);
+      color: var(--on-stage);
+    }
+    .photo {
+      position: relative;
+      height: 356px;
+      overflow: hidden;
+    }
+    .photo img {
+      position: absolute;
+      top: -150px;
+      left: -20px;
+      width: 660px;
+    }
+    .photo svg {
+      position: absolute;
+      top: -150px;
+      left: -20px;
+      width: 660px;
+      height: 880px;
+    }
+    .photo polygon {
+      fill: #ff5a1f;
+      fill-opacity: 0.22;
+    }
+    .photo line {
+      stroke: #ff5a1f;
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+    .before {
+      display: grid;
+      align-content: center;
+      gap: 26px;
+      padding: 30px 40px 30px 48px;
+    }
+    .before h2,
+    .before .meta {
+      color: var(--on-stage-2);
+    }
+
+    /* 모델과 코드 */
+    .halves {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 34px 0 8px;
+      background: linear-gradient(90deg, var(--paper) 50%, #e9e2d2 50%);
+    }
+    .halves > * {
+      padding: 0 78px 0 40px;
+    }
+    .halves > .code {
+      padding: 0 32px 0 78px;
+    }
+    .model {
+      text-align: right;
+    }
+    .who {
+      margin-bottom: 18px;
+    }
+    .step {
+      position: relative;
+      min-height: 118px;
+    }
+    .knot {
+      position: absolute;
+      top: 4px;
+      width: 24px;
+      height: 24px;
+    }
+    .model .knot {
+      right: 28px;
+    }
+    .code .knot {
+      left: 28px;
+    }
+    .back h3 {
+      color: #c2410c;
+    }
+    .pass h3 {
+      color: #0f6b4b;
+    }
+
+    .end {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 30px 40px 34px;
+      border-top: 1px solid #d9d0bd;
+    }
+    .end > * {
+      padding-right: 40px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        width: 420px;
+        border-radius: 14px;
+      }
+      .shot {
+        display: block;
+      }
+      .photo {
+        height: 300px;
+      }
+      .photo img,
+      .photo svg {
+        top: -130px;
+        left: -24px;
+        width: 560px;
+      }
+      .photo svg {
+        height: 747px;
+      }
+      .before {
+        padding: 26px 24px 28px;
+      }
+      .halves {
+        display: block;
+        padding: 26px 0 10px;
+        background: var(--paper);
+      }
+      .halves > .step {
+        min-height: 0;
+        padding: 10px 24px 14px 66px;
+        text-align: left;
+      }
+      .who {
+        display: none;
+      }
+      .step::before {
+        display: block;
+        color: var(--ink-2);
+        content: '모델';
+        font-size: 15px;
+      }
+      .code.step::before {
+        content: '코드';
+      }
+      .step .knot {
+        top: 36px;
+        right: auto;
+        left: 24px;
+      }
+      .end {
+        display: block;
+        padding: 22px 24px 26px;
+      }
+      .end > * + * {
+        margin-top: 18px;
+      }
+    }
+  </style>
+  <body>
+    <svg class="thread" aria-hidden="true"></svg>
+
+    <section class="shot">
+      <div class="photo">
+        <img src="../public/samples/banaba.jpg" alt="" />
+        <svg viewBox="0 0 1303 1738">
+          <polygon points="164,341 733,341 733,451 164,451" />
+          <polygon points="164,446 821,444 821,553 164,555" />
+          <line x1="168" y1="452" x2="730" y2="452" />
+          <line x1="168" y1="556" x2="818" y2="554" />
+        </svg>
+      </div>
+      <div class="before">
+        <div>
+          <h2>서버, 글자 인식 3.5초</h2>
+          <h3 data-knot="start">“혈당을 낮추는 데 도움을 줄 수 있어요”</h3>
+          <p class="meta">사진은 저장하지 않는다.</p>
+        </div>
+        <div>
+          <h2>사람</h2>
+          <h3>문구와 신고 제품을 확인한다</h3>
+          <p class="meta">이름이 같은 제품 8개 가운데 하나를 고른다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="halves">
+      <h2 class="who model">모델</h2>
+      <h2 class="who code">코드</h2>
+
+      <div class="step model">
+        <i class="knot" data-knot="dot"></i>
+        <h3>검색어를 만든다</h3>
+        <p class="meta">“혈당”, “바나바잎추출물”, 4.0초</p>
+      </div>
+      <div class="step code">
+        <i class="knot" data-knot="dot"></i>
+        <h3>이 제품의 신고 문서만 찾는다</h3>
+        <p class="meta">“식후 혈당상승 억제에 도움을 줄 수 있음”, 8ms</p>
+      </div>
+
+      <div class="step model">
+        <i class="knot" data-knot="dot"></i>
+        <h3>넓다고 판정한다</h3>
+        <p class="meta">인정받지 않은 기능이라고 했다, 2.0초</p>
+      </div>
+      <div class="step code back">
+        <i class="knot" data-knot="back"></i>
+        <h3>돌려보낸다</h3>
+        <p class="meta">혈당은 인정받았고 ‘식후’ 조건이 빠졌다, 3ms</p>
+      </div>
+
+      <div class="step model">
+        <i class="knot" data-knot="dot"></i>
+        <h3>다시 찾아 판정한다</h3>
+        <p class="meta">‘식후’ 조건을 빼 범위를 넓혔다, 7.0초</p>
+      </div>
+      <div class="step code pass">
+        <i class="knot" data-knot="pass"></i>
+        <h3>통과</h3>
+        <p class="meta">인용이 신고 원문에 글자 그대로 있다, 3ms</p>
+      </div>
+    </section>
+
+    <section class="end">
+      <div>
+        <h2>사진 위에 표시</h2>
+        <h3>인정 범위보다 넓음, 조건이 달라짐</h3>
+      </div>
+      <div>
+        <h2>사람</h2>
+        <h3>판정을 확정하거나 고친다</h3>
+        <p class="meta">모델의 판정과 따로 남는다.</p>
+      </div>
+    </section>
+
+    <script>
+      const svg = document.querySelector('svg.thread');
+      const draw = () => {
+        const narrow = innerWidth <= 600;
+        const knots = [...document.querySelectorAll('i[data-knot]')].map((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2, kind: el.dataset.knot };
+        });
+        const halves = document.querySelector('.halves').getBoundingClientRect();
+        const path = knots
+          .map(({ x, y }, i) => {
+            if (i === 0) return `M${x} ${halves.top} L${x} ${y}`;
+            const a = knots[i - 1];
+            const bend = (y - a.y) / 2;
+            return Math.abs(bend) < 4 ? `L${x} ${y}` : `C${a.x} ${a.y + bend} ${x} ${y - bend} ${x} ${y}`;
+          })
+          .join(' ');
+        const last = knots.at(-1);
+        const signs = { back: 'M-4 -4 L4 4 M4 -4 L-4 4', pass: 'M-5 0 L-1.5 4 L5 -4' };
+        svg.innerHTML =
+          `<path d="${path} L${last.x} ${halves.bottom}" fill="none" stroke="var(--thread)" stroke-width="3"/>` +
+          knots
+            .map(({ x, y, kind }) =>
+              signs[kind]
+                ? `<g transform="translate(${x} ${y})"><circle r="13" fill="${kind === 'pass' ? '#0f6b4b' : 'var(--thread)'}"/>` +
+                  `<path d="${signs[kind]}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`
+                : `<circle cx="${x}" cy="${y}" r="8" fill="var(--paper)" stroke="var(--thread)" stroke-width="3"/>`,
+            )
+            .join('');
+        document.body.dataset.ready = String(narrow);
+      };
+      Promise.all([document.fonts.ready, document.querySelector('img').decode()]).then(draw);
+    </script>
+  </body>
+</html>

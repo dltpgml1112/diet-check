@@ -1,0 +1,121 @@
+.main {
+  padding-block: 32px 72px;
+}
+
+.main h1 {
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.main h1 span {
+  margin-left: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.owner {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.empty {
+  margin: 10px 0 18px;
+  color: var(--ink-2);
+}
+
+.list {
+  margin-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.2fr) auto;
+  gap: 4px 28px;
+  align-items: center;
+  padding: 14px 10px;
+  text-decoration: none;
+  transition: background 0.169s;
+}
+
+.list a:hover {
+  background: var(--surface);
+}
+
+.what {
+  display: grid;
+}
+
+.what span,
+.ad,
+.status,
+.list time {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ad {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 14px;
+}
+
+.counts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--hold);
+}
+
+.counts span[data-verdict='OVERREACH'] {
+  color: var(--overreach);
+}
+
+.counts span[data-verdict='ALIGNED'] {
+  color: var(--aligned);
+}
+
+.counts small {
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.pages {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .list a {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ad {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .counts {
+    grid-column: 1 / -1;
+  }
+
+  .list time {
+    grid-area: 1 / 2;
+    align-self: start;
+  }
+}

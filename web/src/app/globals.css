@@ -1,0 +1,259 @@
+/*
+ * 종이 바탕에 잉크색 글자, 강조는 숲색 하나.
+ * 판정 상태는 색만으로 나누지 않는다. 밑줄 모양, 아이콘, 글자를 같이 쓴다.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f1e8;
+  --surface: #fffcf6;
+  --surface-2: #ece6d8;
+  --ink: #131a17;
+  --ink-2: #48524d;
+  --ink-3: #616a65;
+  --line: #ddd6c6;
+  --line-strong: #bdb5a3;
+
+  --brand: #0f5c47;
+  --brand-deep: #0a4030;
+  --brand-wash: #e1ede5;
+  --on-brand: #fff9ee;
+  --stage: #0c1411;
+  --mint: #8fd9b8;
+
+  --aligned: #17704f;
+  --aligned-bg: #dcefe4;
+  --overreach: #ab4413;
+  --overreach-bg: #fae6d8;
+  --hold: #5f5c68;
+  --hold-bg: #e9e5df;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --shadow: 0 1px 2px rgb(50 40 20 / 0.05), 0 10px 24px -16px rgb(50 40 20 / 0.25);
+  --ease: cubic-bezier(0.2, 0.75, 0.3, 1);
+  --font: var(--font-wanted), 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--mint);
+}
+
+.page {
+  width: min(100% - 48px, 1360px);
+  margin-inline: auto;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background 0.161s,
+    border-color 0.168s,
+    transform 0.168s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--brand);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+}
+
+.btn.primary {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--brand-deep);
+}
+
+.btn.small {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field > span {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: #fff;
+  line-height: 1.6;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8b8678;
+}
+
+.notice {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.notice.error {
+  border-color: color-mix(in srgb, var(--overreach) 45%, transparent);
+  background: var(--overreach-bg);
+  color: #6e2c0c;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.rise {
+  animation: rise 0.328s var(--ease) both;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 32px, 1360px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001s !important;
+  }
+}

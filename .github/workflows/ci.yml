@@ -1,0 +1,129 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# 외부 모델 키 없이 전부 돈다. 실제 모델 평가는 docs/EVALUATION.md 의 명령으로 따로 잰다.
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: dietcheck
+          POSTGRES_USER: dietcheck
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dietcheck" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PASSWORD: ci-only
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          working-directory: server
+          enable-cache: true
+          cache-dependency-glob: server/uv.lock
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - name: 마이그레이션이 모델과 맞는지
+        run: uv run python manage.py makemigrations --check --dry-run
+      - run: uv run pytest -q
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format
+      - run: npm test
+      - run: npm run build
+
+  compose:
+    runs-on: ubuntu-latest
+    env:
+      REVIEW_RATE: 200/min
+      PHOTO_RATE: 200/min
+      E2E_USER: ci-reviewer
+      E2E_PASSWORD: ${{ github.run_id }}-e2e
+    steps:
+      - uses: actions/checkout@v7
+      - name: README 의 명령으로 띄우기
+        run: docker compose up --build --wait --wait-timeout 300
+      - name: 화면 시험용 계정
+        run: >-
+          docker compose exec -T -e DJANGO_SUPERUSER_PASSWORD="$E2E_PASSWORD" api
+          python manage.py createsuperuser --noinput --username "$E2E_USER" --email ""
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - name: 데스크톱과 모바일 화면 시험
+        run: npm run e2e
+        working-directory: web
+      - name: 다시 올려도 이력이 남는지
+        run: |
+          before=$(docker compose exec -T api python manage.py shell -v 0 -c "from reviews.models import ReviewRequest; print(ReviewRequest.objects.count())")
+          docker compose up -d --wait --force-recreate api web
+          after=$(docker compose exec -T api python manage.py shell -v 0 -c "from reviews.models import ReviewRequest; print(ReviewRequest.objects.count())")
+          echo "검수 $before건, 다시 올린 뒤 $after건"; test "$before" = "$after" && test "$before" -gt 0
+      - name: 배포용 구성을 자체 서명 인증서로 띄우기
+        env:
+          SITE_DOMAIN: localhost
+          POSTGRES_PASSWORD: ci-only
+          DJANGO_SECRET_KEY: ci-${{ github.run_id }}-${{ github.sha }}
+        run: |
+          docker compose down
+          prod="docker compose -p prod -f compose.yml -f compose.prod.yml"
+          $prod up --build --wait --wait-timeout 300
+          curl -fsSk --retry 10 --retry-all-errors --retry-delay 2 https://localhost/api/v1/health
+          curl -fsSk -D - -o /dev/null https://localhost/accounts/login/ | tee /tmp/login.txt
+          grep -i "set-cookie: csrftoken=.*secure" /tmp/login.txt
+          curl -fsSk -F photo=@web/public/samples/banaba.jpg https://localhost/api/v1/photos | grep -q "혈당을 낮추는 데"
+          head -c 12000000 /dev/zero > /tmp/big.jpg
+          code=$(curl -sk -o /dev/null -w '%{http_code}' -F photo=@/tmp/big.jpg https://localhost/api/v1/photos)
+          case "$code" in 400 | 413) ;; *) echo "큰 파일을 막지 않았다: $code"; exit 1 ;; esac
+          # 프록시 한도(9MB) 안쪽이라 웹 서버를 거쳐 api 까지 간다. api 가 거절한 답이 그대로 와야 한다.
+          head -c 8500000 /dev/zero > /tmp/mid.jpg
+          code=$(curl -sk -o /tmp/mid.json -w '%{http_code}' -F photo=@/tmp/mid.jpg https://localhost/api/v1/photos)
+          test "$code" = 400 || { echo "8.5MB 파일의 응답이 400 이 아니다: $code"; cat /tmp/mid.json; exit 1; }
+          grep -q "8MB까지" /tmp/mid.json
+          if curl -fsS -m 5 http://localhost:3000/ >/dev/null 2>&1; then echo "3000 포트가 밖에 열려 있다"; exit 1; fi
+          $prod down
+          $prod -f deploy/aws/compose.aws.yml config --quiet
+      - if: failure()
+        run: docker compose logs --tail 200; docker compose -p prod -f compose.yml -f compose.prod.yml logs --tail 200 || true
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e
+          path: web/test-results

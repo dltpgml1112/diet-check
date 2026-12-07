@@ -1,0 +1,22 @@
+.box h2 {
+  font-size: 17px;
+}
+
+.box ul {
+  margin-top: 10px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.box li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--line-strong);
+  color: var(--ink-2);
+}
+
+.box svg {
+  flex: none;
+  transform: translateY(2px);
+}

@@ -1,0 +1,16 @@
+{
+	servers {
+		timeouts {
+			# 느리게 보내는 요청이 자리를 오래 차지하지 않게 한다.
+			read_header 10s
+			read_body 60s
+		}
+	}
+}
+
+{$SITE_DOMAIN} {
+	request_body {
+		max_size 9MB
+	}
+	reverse_proxy web:3000
+}

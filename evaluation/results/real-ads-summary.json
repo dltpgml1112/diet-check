@@ -1,0 +1,423 @@
+{
+ "measured_at": "2026-12-04T21:09:28+09:00",
+ "data": "C003 전체 46,714건 (2026-12-04)",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "2026-12-04.2",
+ "top_k": 5,
+ "products": 20,
+ "claims": 55,
+ "price_per_million": [
+  0.3,
+  2.5
+ ],
+ "note": "실제 판매 광고와 적발 사례로 만든 세트다. 업체명과 제품명이 들어 있어 문구는 싣지 않고 집계만 남긴다.",
+ "identification": {
+  "total": 42,
+  "correct": 28,
+  "wrong_confirmations": 1,
+  "by_category": {
+   "exact": {
+    "total": 20,
+    "correct": 14
+   },
+   "unidentified": {
+    "total": 18,
+    "correct": 10
+   },
+   "similar": {
+    "total": 4,
+    "correct": 4
+   }
+  },
+  "expected_to_actual": {
+   "CANDIDATES>CANDIDATES": 4,
+   "CONFIRMED>CANDIDATES": 6,
+   "CONFIRMED>CONFIRMED": 14,
+   "UNIDENTIFIED>CANDIDATES": 7,
+   "UNIDENTIFIED>CONFIRMED": 1,
+   "UNIDENTIFIED>UNIDENTIFIED": 10
+  }
+ },
+ "retrieval": {
+  "evidence": 54,
+  "passages_per_product": 9.3,
+  "recall_at": {
+   "1": 0.537,
+   "3": 0.5556,
+   "5": 0.5556
+  },
+  "mrr": 0.5432
+ },
+ "methods": {
+  "rules": {
+   "scores": {
+    "claims": 55,
+    "accuracy": 0.8364,
+    "macro_f1": 0.6616,
+    "false_accusations": 0,
+    "false_accusation_rate": 0.0,
+    "overreach_recall": 0.875,
+    "overreach_missed_as_aligned": 2,
+    "overreach_held": 2,
+    "hold_precision": 0.125,
+    "hold_recall": 1.0,
+    "issue_match": 0.8214,
+    "evidence_recall": 1.0,
+    "citation_accuracy_before_check": 1.0,
+    "accuracy_before_check": 0.8364,
+    "false_accusations_before_check": 0,
+    "confusion": {
+     "ALIGNED": {
+      "ALIGNED": 17,
+      "OVERREACH": 0,
+      "HOLD": 5
+     },
+     "OVERREACH": {
+      "ALIGNED": 2,
+      "OVERREACH": 28,
+      "HOLD": 2
+     },
+     "HOLD": {
+      "ALIGNED": 0,
+      "OVERREACH": 0,
+      "HOLD": 1
+     }
+    }
+   },
+   "by_category": {
+    "exact": {
+     "claims": 54,
+     "accuracy": 0.8333,
+     "macro_f1": 0.8813,
+     "false_accusations": 0,
+     "false_accusation_rate": 0.0,
+     "overreach_recall": 0.875,
+     "overreach_missed_as_aligned": 2,
+     "overreach_held": 2,
+     "hold_precision": 0.0,
+     "hold_recall": null,
+     "issue_match": 0.8214,
+     "evidence_recall": 1.0,
+     "citation_accuracy_before_check": 1.0,
+     "accuracy_before_check": 0.8333,
+     "false_accusations_before_check": 0,
+     "confusion": {
+      "ALIGNED": {
+       "ALIGNED": 17,
+       "OVERREACH": 0,
+       "HOLD": 5
+      },
+      "OVERREACH": {
+       "ALIGNED": 2,
+       "OVERREACH": 28,
+       "HOLD": 2
+      },
+      "HOLD": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      }
+     }
+    },
+    "insufficient": {
+     "claims": 1,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "false_accusations": 0,
+     "false_accusation_rate": 0.0,
+     "overreach_recall": null,
+     "overreach_missed_as_aligned": 0,
+     "overreach_held": 0,
+     "hold_precision": 1.0,
+     "hold_recall": 1.0,
+     "issue_match": null,
+     "evidence_recall": null,
+     "citation_accuracy_before_check": null,
+     "accuracy_before_check": 1.0,
+     "false_accusations_before_check": 0,
+     "confusion": {
+      "ALIGNED": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "OVERREACH": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "HOLD": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 1
+      }
+     }
+    }
+   },
+   "latency_per_review": {
+    "median_ms": 111,
+    "p95_ms": 394
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "returned_by_check": 0,
+   "recovered_after_return": 0,
+   "retried_after_provider_error": 0,
+   "failed_cases": [],
+   "usd": 0.0,
+   "usd_per_1000_reviews": 0.0,
+   "with_current_criteria": {
+    "accuracy": 0.8545,
+    "false_accusations": 1
+   }
+  },
+  "single": {
+   "scores": {
+    "claims": 55,
+    "accuracy": 0.8727,
+    "macro_f1": 0.7313,
+    "false_accusations": 0,
+    "false_accusation_rate": 0.0,
+    "overreach_recall": 0.7812,
+    "overreach_missed_as_aligned": 4,
+    "overreach_held": 3,
+    "hold_precision": 0.25,
+    "hold_recall": 1.0,
+    "issue_match": 0.84,
+    "evidence_recall": 1.0,
+    "citation_accuracy_before_check": 0.9298,
+    "accuracy_before_check": 0.9091,
+    "false_accusations_before_check": 0,
+    "confusion": {
+     "ALIGNED": {
+      "ALIGNED": 22,
+      "OVERREACH": 0,
+      "HOLD": 0
+     },
+     "OVERREACH": {
+      "ALIGNED": 4,
+      "OVERREACH": 25,
+      "HOLD": 3
+     },
+     "HOLD": {
+      "ALIGNED": 0,
+      "OVERREACH": 0,
+      "HOLD": 1
+     }
+    }
+   },
+   "by_category": {
+    "exact": {
+     "claims": 54,
+     "accuracy": 0.8704,
+     "macro_f1": 0.8969,
+     "false_accusations": 0,
+     "false_accusation_rate": 0.0,
+     "overreach_recall": 0.7812,
+     "overreach_missed_as_aligned": 4,
+     "overreach_held": 3,
+     "hold_precision": 0.0,
+     "hold_recall": null,
+     "issue_match": 0.84,
+     "evidence_recall": 1.0,
+     "citation_accuracy_before_check": 0.9298,
+     "accuracy_before_check": 0.9074,
+     "false_accusations_before_check": 0,
+     "confusion": {
+      "ALIGNED": {
+       "ALIGNED": 22,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "OVERREACH": {
+       "ALIGNED": 4,
+       "OVERREACH": 25,
+       "HOLD": 3
+      },
+      "HOLD": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      }
+     }
+    },
+    "insufficient": {
+     "claims": 1,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "false_accusations": 0,
+     "false_accusation_rate": 0.0,
+     "overreach_recall": null,
+     "overreach_missed_as_aligned": 0,
+     "overreach_held": 0,
+     "hold_precision": 1.0,
+     "hold_recall": 1.0,
+     "issue_match": null,
+     "evidence_recall": null,
+     "citation_accuracy_before_check": null,
+     "accuracy_before_check": 1.0,
+     "false_accusations_before_check": 0,
+     "confusion": {
+      "ALIGNED": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "OVERREACH": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "HOLD": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 1
+      }
+     }
+    }
+   },
+   "latency_per_review": {
+    "median_ms": 4818,
+    "p95_ms": 8673
+   },
+   "llm_calls": 20,
+   "input_tokens": 25225,
+   "output_tokens": 7509,
+   "returned_by_check": 2,
+   "recovered_after_return": 0,
+   "retried_after_provider_error": 0,
+   "failed_cases": [],
+   "usd": 0.02634,
+   "usd_per_1000_reviews": 1.317,
+   "with_current_criteria": {
+    "accuracy": 0.9273,
+    "false_accusations": 0
+   }
+  },
+  "multi": {
+   "scores": {
+    "claims": 55,
+    "accuracy": 0.9091,
+    "macro_f1": 0.7838,
+    "false_accusations": 0,
+    "false_accusation_rate": 0.0,
+    "overreach_recall": 0.8438,
+    "overreach_missed_as_aligned": 3,
+    "overreach_held": 2,
+    "hold_precision": 0.3333,
+    "hold_recall": 1.0,
+    "issue_match": 0.963,
+    "evidence_recall": 1.0,
+    "citation_accuracy_before_check": 0.9643,
+    "accuracy_before_check": 0.9091,
+    "false_accusations_before_check": 0,
+    "confusion": {
+     "ALIGNED": {
+      "ALIGNED": 22,
+      "OVERREACH": 0,
+      "HOLD": 0
+     },
+     "OVERREACH": {
+      "ALIGNED": 3,
+      "OVERREACH": 27,
+      "HOLD": 2
+     },
+     "HOLD": {
+      "ALIGNED": 0,
+      "OVERREACH": 0,
+      "HOLD": 1
+     }
+    }
+   },
+   "by_category": {
+    "exact": {
+     "claims": 54,
+     "accuracy": 0.9074,
+     "macro_f1": 0.9257,
+     "false_accusations": 0,
+     "false_accusation_rate": 0.0,
+     "overreach_recall": 0.8438,
+     "overreach_missed_as_aligned": 3,
+     "overreach_held": 2,
+     "hold_precision": 0.0,
+     "hold_recall": null,
+     "issue_match": 0.963,
+     "evidence_recall": 1.0,
+     "citation_accuracy_before_check": 0.9643,
+     "accuracy_before_check": 0.9074,
+     "false_accusations_before_check": 0,
+     "confusion": {
+      "ALIGNED": {
+       "ALIGNED": 22,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "OVERREACH": {
+       "ALIGNED": 3,
+       "OVERREACH": 27,
+       "HOLD": 2
+      },
+      "HOLD": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      }
+     }
+    },
+    "insufficient": {
+     "claims": 1,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "false_accusations": 0,
+     "false_accusation_rate": 0.0,
+     "overreach_recall": null,
+     "overreach_missed_as_aligned": 0,
+     "overreach_held": 0,
+     "hold_precision": 1.0,
+     "hold_recall": 1.0,
+     "issue_match": null,
+     "evidence_recall": null,
+     "citation_accuracy_before_check": null,
+     "accuracy_before_check": 1.0,
+     "false_accusations_before_check": 0,
+     "confusion": {
+      "ALIGNED": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "OVERREACH": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 0
+      },
+      "HOLD": {
+       "ALIGNED": 0,
+       "OVERREACH": 0,
+       "HOLD": 1
+      }
+     }
+    }
+   },
+   "latency_per_review": {
+    "median_ms": 6522,
+    "p95_ms": 12715
+   },
+   "llm_calls": 43,
+   "input_tokens": 35777,
+   "output_tokens": 9406,
+   "returned_by_check": 2,
+   "recovered_after_return": 1,
+   "retried_after_provider_error": 0,
+   "failed_cases": [],
+   "usd": 0.03425,
+   "usd_per_1000_reviews": 1.712,
+   "with_current_criteria": {
+    "accuracy": 0.9636,
+    "false_accusations": 0
+   }
+  }
+ }
+}

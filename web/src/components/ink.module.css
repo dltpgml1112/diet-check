@@ -1,0 +1,87 @@
+.ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ink g {
+  --tone: #fff;
+  transition: opacity 0.253s;
+}
+
+.ink g[data-tone='OVERREACH'] {
+  --tone: #ff5a1f;
+}
+
+.ink g[data-tone='ALIGNED'] {
+  --tone: #12b886;
+}
+
+.ink g[data-tone='HOLD'] {
+  --tone: #7d7a88;
+}
+
+.ink g[data-tone='PICKED'] {
+  --tone: #16c08b;
+}
+
+.wash,
+.strong {
+  fill: var(--tone);
+  fill-opacity: 0.2;
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: stroke 0.423s calc(var(--order) * 110ms) var(--ease) both;
+}
+
+.strong {
+  fill-opacity: 0.32;
+}
+
+.line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: show 0.304s calc(var(--order) * 110ms + 160ms) both;
+}
+
+.ink g[data-tone='HOLD'] .line {
+  stroke-dasharray: 3 7;
+}
+
+.ink g[data-tone='PLAIN'] .wash {
+  fill: #0c1411;
+  fill-opacity: 0.12;
+}
+
+.ink g[data-tone='PLAIN'] .line {
+  stroke: #fff;
+  stroke-width: 2px;
+  stroke-dasharray: 1 6;
+  filter: drop-shadow(0 0 1px #000);
+}
+
+.ink g[data-active='true'] .wash {
+  fill-opacity: 0.36;
+}
+
+.ink[data-dim='true'] g:not([data-active='true']) {
+  opacity: 0.5;
+}
+
+@keyframes stroke {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,101 @@
+.text {
+  padding-left: 28px;
+  font-size: 18px;
+  line-height: 2.05;
+  white-space: pre-wrap;
+}
+
+.claim {
+  padding: 4px 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  scroll-margin-top: 76px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background 0.202s;
+}
+
+.claim[data-verdict='OVERREACH'] {
+  --state: var(--overreach);
+  --wash: var(--overreach-bg);
+}
+
+.claim[data-verdict='ALIGNED'] {
+  --state: var(--aligned);
+  --wash: var(--aligned-bg);
+}
+
+.claim[data-verdict='HOLD'] {
+  --state: var(--hold);
+  --wash: var(--hold-bg);
+}
+
+/* 터치 화면에서는 손을 뗀 뒤에도 남아서 고른 문구와 헷갈린다. */
+@media (hover: hover) {
+  .claim:hover {
+    background: var(--surface-2);
+  }
+}
+
+.claim[aria-pressed='true'] {
+  background: var(--surface-2);
+  font-weight: 640;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--state);
+  vertical-align: 2px;
+}
+
+/* 줄 맨 앞의 표시는 왼쪽 여백에 건다. 문구가 길어 줄이 바뀌어도 글자끼리 맞는다. */
+.claim[data-opens-line='true'] .icon {
+  margin-left: -28px;
+}
+
+.claim[aria-pressed='true'] .icon {
+  background: var(--state);
+  color: #fff;
+}
+
+.phrase {
+  background: none;
+  color: inherit;
+  text-decoration: underline solid var(--state);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.claim[data-verdict='OVERREACH'] .phrase {
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1.5px;
+}
+
+.claim[data-verdict='HOLD'] .phrase {
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1.5px;
+}
+
+.claim[aria-pressed='true'] .phrase {
+  padding: 2px 3px;
+  margin: 0 -3px;
+  border-radius: 4px;
+  text-decoration: none;
+  background: linear-gradient(var(--wash), var(--wash)) no-repeat left / 100% 100%;
+  box-shadow: inset 0 -2px 0 var(--state);
+  animation: sweep 0.287s var(--ease) both;
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0 100%;
+  }
+}

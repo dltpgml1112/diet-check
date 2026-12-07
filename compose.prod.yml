@@ -1,0 +1,47 @@
+# 서버 한 대에 올릴 때 겹쳐 쓴다.
+#   docker compose -f compose.yml -f compose.prod.yml up --build -d
+# 비밀값이 비어 있으면 시작하지 않는다.
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env 에 POSTGRES_PASSWORD 를 적는다}
+
+  api:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env 에 POSTGRES_PASSWORD 를 적는다}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?.env 에 DJANGO_SECRET_KEY 를 적는다}
+      # web 은 api 로, 헬스체크는 127.0.0.1 로 부른다. 이 포트는 도커 안에서만 열린다.
+      DJANGO_ALLOWED_HOSTS: api,127.0.0.1
+      DJANGO_TRUSTED_ORIGINS: https://${SITE_DOMAIN:?.env 에 SITE_DOMAIN 을 적는다}
+      HTTPS_ONLY: "1"
+      # caddy 와 web 두 곳을 지나온다.
+      NUM_PROXIES: "2"
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+
+  web:
+    ports: !reset []
+    logging: *logging
+
+  # 인증서 발급과 갱신을 맡는다. 80 과 443 만 밖에 연다.
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy:/data
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      web:
+        condition: service_healthy
+    logging: *logging
+    restart: unless-stopped
+
+volumes:
+  caddy:

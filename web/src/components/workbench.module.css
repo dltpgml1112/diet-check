@@ -1,0 +1,325 @@
+.bench {
+  position: relative;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-bottom: 18px;
+}
+
+.head h1 {
+  font-size: clamp(21px, 2.2vw, 27px);
+}
+
+.head p {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.methods {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.methods legend {
+  float: left;
+  padding: 0 6px 0 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.methods button {
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: background 0.184s;
+}
+
+.methods button:hover {
+  color: var(--ink);
+}
+
+.methods button[aria-pressed='true'] {
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 650;
+}
+
+.sample {
+  margin: -8px 0 16px;
+  font-size: 14px;
+  color: #8a5a2c;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 2fr);
+  gap: 60px;
+  align-items: start;
+}
+
+.ad {
+  position: sticky;
+  top: 80px;
+  padding: 20px 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fffefb;
+  box-shadow: var(--shadow);
+}
+
+.adHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.adHead h2 {
+  font-size: 15px;
+}
+
+.counts {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.counts li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--hold);
+}
+
+.counts li[data-verdict='OVERREACH'] {
+  color: var(--overreach);
+}
+
+.counts li[data-verdict='ALIGNED'] {
+  color: var(--aligned);
+}
+
+.hint {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.hint button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 0 52px;
+}
+
+.move {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 34px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.move span:first-child {
+  margin-right: auto;
+}
+
+.move button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.move button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.move button:disabled {
+  opacity: 0.3;
+}
+
+.move .close {
+  display: none;
+}
+
+.verdict {
+  grid-column: 1;
+}
+
+.evidence {
+  grid-area: 1 / 2 / 4 / 3;
+}
+
+.actions {
+  grid-column: 1;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  margin-top: 22px;
+}
+
+/* 좁은 화면: 원문은 그대로 두고 판정과 근거가 아래에서 올라온다. 원문의 다른 문구도 바로 누를 수 있다. */
+@media (max-width: 1023.98px) {
+  .columns {
+    display: block;
+  }
+
+  .ad {
+    position: static;
+    padding: 16px 16px 18px;
+  }
+
+  /* 찍은 광고가 화면의 주인공이다. 좌우 여백 없이 펴고 방식 고르기는 그 아래로 내린다. */
+  .bench {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .head {
+    display: contents;
+  }
+
+  .head h1 + p {
+    margin-bottom: 14px;
+  }
+
+  .methods,
+  .sample {
+    order: 1;
+    margin: 16px 0 0;
+  }
+
+  .bench > details {
+    order: 2;
+  }
+
+  .ad[data-photo='true'] {
+    margin-inline: calc(50% - 50vw);
+    padding: 12px 0 0;
+    border-width: 1px 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ad[data-photo='true'] .adHead,
+  .ad[data-photo='true'] .hint {
+    padding-inline: 16px;
+  }
+
+  .ad[data-photo='true'] .adHead {
+    margin: 0;
+    padding-bottom: 12px;
+    border: 0;
+  }
+
+  .ad[data-photo='true'] figure {
+    border-radius: 0;
+  }
+
+  .bench[data-open='true'] .ad {
+    margin-bottom: 62dvh;
+  }
+
+  .detail {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: block;
+    max-height: 62dvh;
+    padding: 0 16px 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    background: var(--bg);
+    box-shadow: 0 -12px 40px -8px rgb(20 26 23 / 0.35);
+    animation: sheet 0.305s var(--ease) both;
+  }
+
+  /* 서버가 그린 첫 화면에는 첫 문구가 열려 있다. 좁은 화면에서는 누르기 전까지 감춘다. */
+  .detail[data-picked='false'] {
+    display: none;
+  }
+
+  .move {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 52px;
+    background: var(--bg);
+  }
+
+  .move button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .move .close {
+    display: grid;
+  }
+
+  .evidence {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .methods {
+    width: 100%;
+  }
+
+  .methods legend {
+    display: none;
+  }
+
+  .methods button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}
+
+@keyframes sheet {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}

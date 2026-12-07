@@ -1,0 +1,112 @@
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--stage);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mark {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  scroll-margin-top: 104px;
+}
+
+/* 글자가 작은 문구도 손가락으로 누를 수 있게 넓힌다. */
+.mark::before {
+  position: absolute;
+  inset: 50% -10px auto -22px;
+  height: max(100%, 40px);
+  content: '';
+  translate: 0 -50%;
+}
+
+.mark span {
+  position: absolute;
+  top: 50%;
+  left: -16px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--hold);
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  translate: -50% -50%;
+  transition: scale 0.201s var(--ease);
+}
+
+.mark[data-verdict='OVERREACH'] span {
+  background: #d9480f;
+}
+
+.mark[data-verdict='ALIGNED'] span {
+  background: var(--aligned);
+}
+
+.mark[aria-pressed='true'] span {
+  scale: 1.28;
+}
+
+.typed button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  text-align: left;
+  color: var(--hold);
+}
+
+.typed button[data-verdict='OVERREACH'] {
+  color: var(--overreach);
+}
+
+.typed button[data-verdict='ALIGNED'] {
+  color: var(--aligned);
+}
+
+.typed button[aria-pressed='true'] {
+  background: var(--surface-2);
+  font-weight: 650;
+}
+
+.scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22%;
+  background: linear-gradient(transparent, rgb(143 217 184 / 0.38));
+  border-bottom: 2px solid var(--mint);
+  animation: scan 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(455%);
+  }
+}

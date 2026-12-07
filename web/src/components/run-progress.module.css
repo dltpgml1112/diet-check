@@ -1,0 +1,83 @@
+.box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .box {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.box h1 {
+  font-size: clamp(21px, 2.4vw, 27px);
+}
+
+.method {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.box ol {
+  margin-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.box ol li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 11em) 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.box ol li span {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.box ol li[data-state='ok'] svg {
+  color: var(--aligned);
+}
+
+.box ol li[data-state='failed'] {
+  color: var(--overreach);
+}
+
+.box li i {
+  width: 12px;
+  height: 12px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 640px) {
+  .box ol li {
+    grid-template-columns: 20px 1fr;
+  }
+
+  .box ol li span {
+    grid-column: 2;
+  }
+}

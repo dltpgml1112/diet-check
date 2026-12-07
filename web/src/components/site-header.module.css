@@ -1,0 +1,118 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--stage);
+  color: #e9efe9;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 60px;
+}
+
+.logo,
+.nav a {
+  white-space: nowrap;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 820;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo b {
+  color: var(--mint);
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.nav a,
+.account {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #c3cdc6;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.account:hover {
+  background: #1b2823;
+  color: #fff;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #a9b6ae;
+}
+
+.mode {
+  padding: 2px 9px;
+  border: 1px solid #3a4d44;
+  border-radius: 999px;
+  color: var(--mint);
+  white-space: nowrap;
+}
+
+.mode[data-sample='true'] {
+  border-style: dashed;
+  color: #f0c9a4;
+}
+
+.account {
+  border: 0;
+  background: none;
+  font-size: 14px;
+}
+
+.signed {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .data {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    gap: 8px;
+    min-height: 54px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .nav a {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  /* 모델 이름은 결과의 검토 과정에도 나온다. 샘플 모드는 늘 알린다. */
+  .mode[data-sample='false'] {
+    display: none;
+  }
+
+  /* 자리가 좁다. 로그인은 이력 화면에서도 할 수 있다. */
+  .account,
+  .signed {
+    display: none;
+  }
+}

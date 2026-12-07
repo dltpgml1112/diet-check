@@ -1,0 +1,34 @@
+.thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.thread path {
+  fill: none;
+  stroke: var(--aligned);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: draw 0.261s var(--ease) both;
+}
+
+.thread path + path {
+  animation-delay: 0.185s;
+}
+
+.thread[data-verdict='OVERREACH'] path {
+  stroke: var(--overreach);
+}
+
+.thread[data-verdict='HOLD'] path {
+  stroke: var(--hold);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

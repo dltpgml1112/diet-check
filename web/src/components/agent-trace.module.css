@@ -1,0 +1,66 @@
+.trace {
+  margin-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.trace summary {
+  padding: 14px 0;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.trace summary span {
+  margin-left: 12px;
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--ink-2);
+}
+
+.trace ol {
+  display: grid;
+  gap: 22px;
+}
+
+.trace li {
+  padding-left: 18px;
+  border-left: 2px solid var(--brand);
+}
+
+.trace h3 {
+  font-size: 15px;
+}
+
+.trace h3 span {
+  margin-left: 10px;
+  font-weight: 450;
+  color: var(--ink-3);
+}
+
+.trace li > p {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.trace li > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.trace figcaption {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.trace pre {
+  max-height: 220px;
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}

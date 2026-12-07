@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "source": "식품의약품안전처 건강기능식품 품목제조신고(원재료) C003",
+  "serviceId": "C003",
+  "datasetPage": "https://www.data.go.kr/data/15061756/openapi.do",
+  "license": "이용허락범위 제한 없음 (공공데이터포털 표기)",
+  "citeUrlTemplate": "http://openapi.foodsafetykorea.go.kr/api/{KEY}/C003/json/{start}/{end}",
+  "collectedAt": "2026-12-04T02:09:24+00:00",
+  "dataDate": "2026-12-04",
+  "rowCount": 723,
+  "officialTotalCount": 46705,
+  "complete": false,
+  "duplicateReportNos": 0,
+  "missingFieldCounts": {
+    "PRDLST_REPORT_NO": 0,
+    "PRDLST_NM": 0,
+    "BSSH_NM": 0,
+    "PRMS_DT": 0,
+    "PRIMARY_FNCLTY": 2,
+    "NTK_MTHD": 6,
+    "STDR_STND": 0,
+    "RAWMTRL_NM": 0,
+    "IFTKN_ATNT_MATR_CN": 27
+  },
+  "detailFields": [
+    "PRDLST_REPORT_NO",
+    "PRDLST_NM",
+    "BSSH_NM",
+    "PRMS_DT",
+    "PRIMARY_FNCLTY",
+    "NTK_MTHD",
+    "STDR_STND",
+    "RAWMTRL_NM",
+    "IFTKN_ATNT_MATR_CN"
+  ],
+  "artifacts": {
+    "c003-index.json": {
+      "bytes": 91092,
+      "sha256": "da05ac86d4533f5f8f818bd0db5576614170ee0f1a66b782352b258d3fad2735"
+    },
+    "c003-details.json.gz": {
+      "bytes": 197622,
+      "sha256": "e8cf64160b32f62398bfa39449e37973caa9d833f30a1f9eac4be89da46652e7"
+    }
+  },
+  "sampleOf": {
+    "rowCount": 46714,
+    "detailsSha256": "3ae8dbb28fd3429fe978027efeaf6e5c8460f8dff25dbf591326d31f273e4d23",
+    "selection": "데모와 평가 검색어에 걸리는 제품 전부, 나머지는 무작위(seed 20261204)"
+  },
+  "note": "회사 이름은 가운데를 가렸다. 나머지 글은 신고 원문 그대로다."
+}

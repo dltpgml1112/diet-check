@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DIET:CHECK">
+  <!--
+    CHECKY 의 돋보기 안 체크. 얼굴은 16px 에서 뭉개져 favicon 으로 못 쓴다 —
+    이 제품이 하는 일(광고 문구를 근거에 비춰 본다)을 남기면서 작게 줄여도 버티는 건 이것뿐이다.
+    색은 현재 브랜드 토큰 그대로: --brand #0f5c47 · --on-brand #ffffff.
+  -->
+  <rect width="512" height="512" rx="116" fill="#0f5c47"/>
+  <g fill="none" stroke="#fff9ee" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 손잡이를 먼저 그려 렌즈 테가 위로 오게 한다 -->
+    <path d="M318 318 L410 410" stroke-width="54"/>
+    <circle cx="222" cy="222" r="128" stroke-width="44"/>
+    <path d="M166 224 L208 266 L286 178" stroke-width="42"/>
+  </g>
+</svg>

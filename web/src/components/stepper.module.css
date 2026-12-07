@@ -1,0 +1,37 @@
+.steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.steps li {
+  flex: 1 0 auto;
+  padding-top: 9px;
+  border-top: 3px solid var(--line);
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition: border-color 0.302s;
+}
+
+.steps li[data-state='done'] {
+  border-color: var(--brand);
+  color: var(--ink-2);
+}
+
+.steps li[data-state='now'] {
+  border-color: var(--brand);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .steps li {
+    flex: 1 1 0;
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}

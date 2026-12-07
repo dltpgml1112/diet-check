@@ -1,0 +1,55 @@
+# 파이썬
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+server/staticfiles/
+*.sqlite3
+*.sqlite3-*
+
+# Node
+node_modules/
+.next/
+*.tsbuildinfo
+web/test-results/
+web/playwright-report/
+next-env.d.ts
+
+# 다시 만들 수 있는 데이터. docs/DATA.md 에 만드는 법이 있다.
+data/full/
+
+# 학습 산출물
+ml/runs/
+ml/.cache/
+
+# 비밀값과 개인 설정
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+*.log
+
+# 열쇠로 열면 생기는 파일
+/evaluation/CRITERIA.md
+/evaluation/gold/claims.json
+/evaluation/results/expression-type.json
+/evaluation/results/gemini-dev.json
+/evaluation/results/gemini-test.json
+/evaluation/results/photos.json
+/evaluation/results/sample-all.json
+/ml/check_data.py
+/ml/data/dev.jsonl
+/ml/data/raw.jsonl
+/ml/data/test_gold.jsonl
+/ml/data/test_real.jsonl
+/ml/data/train.jsonl
+/ml/LABELS.md
+/ml/make_dataset.py
+/server/tests/golden/rules.json
+/server/tests/test_engine.py
+/server/tests/test_parity.py
+/server/tests/test_photo.py
+/core-record.json
+/.unlocked

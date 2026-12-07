@@ -1,0 +1,5 @@
+package-lock.json
+.next
+public
+src/lib/__fixtures__
+next-env.d.ts
