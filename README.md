@@ -53,7 +53,201 @@ API 키가 없으면 샘플 모드로 돈다. 글자 인식은 실제로 하고,
 
 걸리면 사유를 붙여 한 번 다시 시키고, 또 걸리면 보류한다. 제품을 하나로 정하지 못했을 때도 보류한다. 단계별 입력, 출력, 시간은 화면의 '검토 과정'에 나온다.
 
-[시스템 구성도와 API](docs/ARCHITECTURE.md), [ERD](docs/ERD.md)
+## 구조
+
+### 시스템 구성
+
+```mermaid
+flowchart TB
+    USER["브라우저, 폰"]
+
+    subgraph WEB["web (Next.js)"]
+        CAMERA["촬영과 문구 고르기<br/>capture.tsx"]
+        PAGE["검토 화면<br/>review-screen.tsx"]
+        PROXY["같은 주소 프록시<br/>next.config.ts"]
+    end
+
+    subgraph API["server (Django, DRF)"]
+        VIEWS["검수 API<br/>reviews/views.py"]
+        SERVICE["저장과 중복 방지<br/>reviews/services.py"]
+        subgraph ENGINE["engine (순수 파이썬)"]
+            OCR["글자 인식, 문구 나누기<br/>ocr, photo.py"]
+            IDENTIFY["제품 식별<br/>identify.py"]
+            GRAPH["검토 흐름, LangGraph<br/>graph.py"]
+            RETRIEVER["문단 검색, BM25<br/>retrieval.py"]
+            GATE["코드 검사<br/>gate.py"]
+        end
+    end
+
+    DB[("PostgreSQL")]
+    subgraph LLM["채팅 모델 (LLM_PROVIDER)"]
+        MODEL["Gemini<br/>gemini"]
+        SAMPLE["샘플 모델, 기본값<br/>sample"]
+    end
+    C003["식약처 C003 API"]
+
+    USER --> CAMERA
+    USER --> PAGE
+    CAMERA -->|"사진"| PROXY
+    PAGE --> PROXY
+    PROXY -->|"/api/v1"| VIEWS
+    VIEWS --> SERVICE
+    SERVICE --> OCR
+    SERVICE --> IDENTIFY
+    SERVICE --> GRAPH
+    GRAPH --> RETRIEVER
+    GRAPH --> GATE
+    GRAPH --> LLM
+    SERVICE --> DB
+    C003 -->|"fetch_c003, load_catalog"| DB
+```
+
+`engine/` 은 Django 를 불러오지 않는다. 서비스, 평가 명령, 시험이 같은 코드를 부르므로 화면의 판정과 평가표의 판정이 같은 길로 나온다.
+
+### 요청 순서
+
+```mermaid
+sequenceDiagram
+    actor U as 검토자
+    participant W as 화면
+    participant A as Django API
+    participant I as 제품 식별
+    participant G as 검토 흐름
+    participant D as DB
+
+    U->>W: 광고 촬영
+    W->>A: POST /api/v1/photos (긴 변 1600px 로 줄인 사진)
+    A-->>W: 문구, 사진 속 자리, 제품명 후보
+    U->>W: 문구를 넣고 빼고 글자를 고침
+    W->>A: POST /api/v1/reviews (중복 방지 키)
+    A->>I: 이름으로 신고 제품 찾기
+    alt 하나로 확정
+        I-->>A: 신고번호
+        A->>D: 검수 저장 (READY)
+    else 후보가 여럿이거나 없음
+        I-->>A: 후보 목록 또는 미식별
+        A->>D: 검수 저장 (NEEDS_PRODUCT)
+        U->>W: 제품 고르기
+        W->>A: POST /api/v1/reviews/{id}/product
+    end
+    W->>A: POST /api/v1/reviews/{id}/runs
+    A->>G: 제품 문단과 문구 목록
+    loop 단계가 끝날 때마다
+        G-->>A: 단계 기록
+        A-->>W: NDJSON 한 줄
+    end
+    A->>D: 실행, 단계, 문구별 결과, 인용
+    U->>W: 판정 확정 또는 수정
+    W->>A: POST /api/v1/claims/{id}/decisions
+    A->>D: 사람 검토 기록 추가
+```
+
+### 검수 상태
+
+```mermaid
+stateDiagram-v2
+    [*] --> NEEDS_PRODUCT: 후보가 여럿이거나 미식별
+    [*] --> READY: 제품이 하나로 확정
+    NEEDS_PRODUCT --> READY: 사람이 제품을 고름
+    READY --> RUNNING: 검토 시작
+    RUNNING --> DONE: 결과 저장
+    RUNNING --> FAILED: 시간 초과, 한도, 형식 오류
+    FAILED --> RUNNING: 다시 시도
+    DONE --> RUNNING: 다른 방식으로 한 번 더
+```
+
+판정 저장과 실행 완료는 한 트랜잭션이다. 제품이 정해지지 않은 검수는 DB 제약이 검토 시작을 막는다.
+
+### ERD
+
+키와 자주 쓰는 열만 적었다. 전체 필드와 제약은 [ERD 문서](docs/ERD.md)에 있고, 시험(`server/tests/test_docs.py`)이 그 그림을 실제 모델과 대조한다.
+
+```mermaid
+erDiagram
+    DataSnapshot ||--o{ Product : "적재"
+    Product |o--o{ EvidenceDocument : "신고 자료의 판"
+    EvidenceDocument ||--|{ EvidencePassage : "문단"
+    Product |o--o{ ReviewRequest : "확정된 제품"
+    User |o--o{ ReviewRequest : "작성자"
+    ReviewRequest ||--o{ ReviewRun : "방식마다 한 번씩"
+    ReviewRun ||--o{ AgentStep : "단계 기록"
+    ReviewRun ||--o{ ClaimResult : "문구별 결과"
+    ClaimResult ||--o{ Citation : "인용"
+    EvidencePassage ||--o{ Citation : "인용된 문단"
+    ClaimResult ||--o{ HumanDecision : "사람 검토 기록"
+    User |o--o{ HumanDecision : "검토자"
+
+    DataSnapshot {
+        bigint id PK
+        varchar service_id "C003"
+        date data_date "기준일"
+        int row_count "적재 건수"
+    }
+    Product {
+        bigint id PK
+        varchar report_no UK "신고번호"
+        varchar name
+        text primary_function "인정 기능성"
+        bigint snapshot FK
+    }
+    EvidenceDocument {
+        bigint id PK
+        varchar kind "PRODUCT 또는 REGULATION"
+        bigint product FK
+        bool is_current
+    }
+    EvidencePassage {
+        bigint id PK
+        bigint document FK
+        int order
+        text text "원문 그대로"
+    }
+    ReviewRequest {
+        uuid id PK
+        int owner FK
+        varchar idempotency_key "작업공간 안에서 하나"
+        text ad_text "광고 원문"
+        bigint product FK "확인 전에는 비어 있다"
+        varchar status
+    }
+    ReviewRun {
+        bigint id PK
+        uuid review FK
+        varchar method "rules, single, multi"
+        varchar model
+        varchar status
+        int latency_ms
+    }
+    AgentStep {
+        bigint id PK
+        bigint run FK
+        varchar role
+        int attempt
+        varchar failure_reason
+    }
+    ClaimResult {
+        bigint id PK
+        bigint run FK
+        varchar text
+        varchar verdict "ALIGNED, OVERREACH, HOLD"
+        varchar hold_reason
+    }
+    Citation {
+        bigint id PK
+        bigint claim FK
+        bigint passage FK
+        text quote
+    }
+    HumanDecision {
+        bigint id PK
+        bigint claim FK
+        int reviewer FK
+        varchar verdict
+        datetime created_at
+    }
+```
+
+실패 처리와 API 목록은 [구조 문서](docs/ARCHITECTURE.md)에 있다.
 
 ## 기술 스택
 
